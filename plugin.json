@@ -3,6 +3,7 @@
     "name": "Dank Todo",
     "description": "A simple locally-saved TODO list widget for the Dank bar",
     "version": "1.2.0",
+    "requires_dms": ">=2.0.0",
     "license": "MIT",
     "author": "Deepu K Sasidharan",
     "icon": "checklist",

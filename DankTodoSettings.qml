@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -55,7 +56,7 @@ PluginSettings {
                     color: Theme.surfaceText
                 }
 
-                DankTextField {
+                DTextField {
                     id: pathInput
                     width: parent.width
                     placeholderText: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/dank-todo"
@@ -223,7 +224,7 @@ PluginSettings {
             Row {
                 spacing: Theme.spacingM
 
-                DankIcon {
+                DIcon {
                     name: "terminal"
                     size: Theme.iconSize
                     color: Theme.primary

@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -454,7 +455,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.activeCount > 0 ? "checklist" : "check_circle"
                 size: Theme.iconSize - 6
                 color: root.activeCount > 0 ? Theme.primary : Theme.surfaceVariantText
@@ -476,7 +477,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.activeCount > 0 ? "checklist" : "check_circle"
                 size: Theme.iconSize - 6
                 color: root.activeCount > 0 ? Theme.primary : Theme.surfaceVariantText
@@ -602,7 +603,7 @@ PluginComponent {
                         anchors.rightMargin: Theme.spacingXS
                         spacing: Theme.spacingXS
 
-                        DankIcon {
+                        DIcon {
                             name: popoutColumn.editingId ? "edit" : "subdirectory_arrow_right"
                             size: 14
                             color: Theme.primary
@@ -625,7 +626,7 @@ PluginComponent {
                             color: cancelChildArea.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                             anchors.verticalCenter: parent.verticalCenter
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "close"
                                 size: 14
@@ -647,7 +648,7 @@ PluginComponent {
                     width: parent.width
                     height: Math.max(addInput.implicitHeight, 40)
 
-                    DankTextField {
+                    DTextField {
                         id: addInput
                         anchors.left: parent.left
                         anchors.right: addButton.left
@@ -677,7 +678,7 @@ PluginComponent {
                         anchors.verticalCenter: parent.verticalCenter
                         color: addArea.containsMouse ? Theme.primary : Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.2)
 
-                        DankIcon {
+                        DIcon {
                             anchors.centerIn: parent
                             name: popoutColumn.editingId ? "check" : "add"
                             size: 20
@@ -856,7 +857,7 @@ PluginComponent {
                                         color: dragHandleArea.containsMouse || dragHandleArea.drag.active ? Theme.surfaceContainerHighest : "transparent"
                                         anchors.verticalCenter: parent.verticalCenter
 
-                                        DankIcon {
+                                        DIcon {
                                             anchors.centerIn: parent
                                             name: "drag_indicator"
                                             size: 16
@@ -890,7 +891,7 @@ PluginComponent {
                                         }
                                     }
 
-                                    DankIcon {
+                                    DIcon {
                                         id: checkIcon
                                         name: modelData.completed ? "check_circle" : "radio_button_unchecked"
                                         size: 18
@@ -922,7 +923,7 @@ PluginComponent {
                                         color: editArea.containsMouse ? Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.2) : "transparent"
                                         anchors.verticalCenter: parent.verticalCenter
 
-                                        DankIcon {
+                                        DIcon {
                                             anchors.centerIn: parent
                                             name: "edit"
                                             size: 16
@@ -946,7 +947,7 @@ PluginComponent {
                                         color: addChildArea.containsMouse ? Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.2) : "transparent"
                                         anchors.verticalCenter: parent.verticalCenter
 
-                                        DankIcon {
+                                        DIcon {
                                             anchors.centerIn: parent
                                             name: "subdirectory_arrow_right"
                                             size: 16
@@ -970,7 +971,7 @@ PluginComponent {
                                         color: deleteArea.containsMouse ? Qt.rgba(Theme.error.r, Theme.error.g, Theme.error.b, 0.2) : "transparent"
                                         anchors.verticalCenter: parent.verticalCenter
 
-                                        DankIcon {
+                                        DIcon {
                                             anchors.centerIn: parent
                                             name: "delete"
                                             size: 16

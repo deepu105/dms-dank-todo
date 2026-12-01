@@ -190,10 +190,21 @@ PluginComponent {
         const idx = todos.findIndex(t => t.id === id && !t.deletedAt)
         if (idx === -1)
             return
-        const next = todos.slice()
-        next[idx] = Object.assign({}, next[idx], {
-            completed: !next[idx].completed,
-            completedAt: !next[idx].completed ? new Date().toISOString() : undefined
+        const nowCompleted = !todos[idx].completed
+        const completedAt = new Date().toISOString()
+        // Completing a parent also completes its whole subtree; un-completing only affects the row itself
+        const affected = new Set([id])
+        if (nowCompleted)
+            getDescendantIds(id).forEach(d => affected.add(d))
+        const next = todos.map(t => {
+            if (!affected.has(t.id) || t.deletedAt)
+                return t
+            if (t.id !== id && t.completed)
+                return t
+            return Object.assign({}, t, {
+                completed: nowCompleted,
+                completedAt: nowCompleted ? completedAt : undefined
+            })
         })
         todos = next
         revision++
@@ -762,7 +773,7 @@ PluginComponent {
                         id: todoList
                         anchors.fill: parent
                         spacing: Theme.spacingXS
-                        clip: false
+                        clip: listContainer.dragId === ""
                         interactive: listContainer.dragId === ""
                         model: {
                             return root.filteredTodos(root.filter)
